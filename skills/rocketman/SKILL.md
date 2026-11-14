@@ -124,6 +124,17 @@ A same-origin checksum detects corruption and mismatches; it is not an independe
 
 The installer targets `~/.config/opencode/skills/rocketman` and `~/.claude/skills/rocketman`. Existing destinations are preserved as sibling backups. A failed multi-runtime commit rolls back in reverse order. Receipts live under `~/.local/state/rocketman/transactions/`.
 
+### Via the Hermes skill tap
+
+Install the staged-implementation controller as a Hermes skill (no curl-bash bootstrap needed):
+
+```bash
+hermes skills tap add ryanraposo/rocket-man
+hermes skills install ryanraposo/rocket-man/rocketman --yes
+```
+
+The tap serves `skills/rocketman/SKILL.md` plus its `references/` and `contracts/` from this repo. The skill passes Hermes' community-source security scan (no shell-piped installs) and loads the canonical workflow as `/rocketman` in OpenCode, Claude Code, and Hermes sessions.
+
 ## Adaptive staged delivery
 
 Stage boundaries are derived from the feature, not a template number.

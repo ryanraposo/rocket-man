@@ -16,6 +16,12 @@ hermes skills install ryanraposo/rocket-man/rocketman
 - `skills/rocketman/references/` — GitHub workflow, staged delivery, installer contract.
 - `skills/rocketman/contracts/rocketman.json` — normative contract.
 
-## Install rocketman itself
+## Two ways to install rocketman
 
-See [`install.sh`](./install.sh) and [`AGENTS.md`](./AGENTS.md). Installs to OpenCode (`~/.config/opencode/skills/rocketman`) and Claude Code (`~/.claude/skills/rocketman`), with SHA-256 verified releases and reverse rollback.
+| Method | Command | Best for |
+|---|---|---|
+| **Hermes skill tap** | `hermes skills tap add ryanraposo/rocket-man` then `hermes skills install ryanraposo/rocket-man/rocketman` | Installing the staged-implementation controller as a Hermes skill (`/rocketman`); passes Hermes' community-source security scan (no shell-piped installs). |
+| **curl-bash bootstrap** | `bash install.sh --dry-run` then `bash install.sh` from a reviewed checkout | Installing rocketman's runtime payloads into OpenCode (`~/.config/opencode/skills/rocketman`) and Claude Code (`~/.claude/skills/rocketman`) with SHA-256 verified releases and reverse rollback. See [`install.sh`](./install.sh) and [`AGENTS.md`](./AGENTS.md). |
+
+## Install rocketman itself (curl-bash bootstrap)
+
