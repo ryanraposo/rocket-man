@@ -105,17 +105,19 @@ bash install.sh --dry-run
 bash install.sh
 ```
 
-Short form:
+Short form (review-first; download, inspect, then run):
 
 ```bash
-curl -fsSL --proto '=https' --tlsv1.2 https://ryanraposo.github.io/rocket-man/install.sh | bash
+curl -fsSLo install.sh --proto '=https' --tlsv1.2 https://ryanraposo.github.io/rocket-man/install.sh
+less install.sh
+bash install.sh
 ```
 
-Version-pinned:
+Version-pinned (review-first):
 
 ```bash
-curl -fsSL --proto '=https' --tlsv1.2 https://ryanraposo.github.io/rocket-man/install.sh |
-  ROCKETMAN_VERSION=0.1.0 bash
+curl -fsSLo install.sh --proto '=https' --tlsv1.2 https://ryanraposo.github.io/rocket-man/install.sh
+ROCKETMAN_VERSION=0.1.0 bash install.sh
 ```
 
 A same-origin checksum detects corruption and mismatches; it is not an independent root of trust. Add `--require-attestation` when the release has GitHub build provenance and the GitHub CLI is available.
